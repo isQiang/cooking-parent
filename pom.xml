@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.5.16</version><relativePath/></parent>
+  <groupId>com.cooking</groupId><artifactId>cooking</artifactId><version>0.0.1-SNAPSHOT</version><packaging>pom</packaging>
+  <properties><java.version>21</java.version><mybatis-spring-boot.version>3.0.4</mybatis-spring-boot.version><jjwt.version>0.12.6</jjwt.version><flyway.version>10.25.0</flyway.version></properties>
+  <modules><module>cooking-common</module><module>cooking-base</module><module>cooking-dao</module><module>cooking-service</module><module>cooking-websrv</module></modules>
+</project>

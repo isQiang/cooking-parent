@@ -1,0 +1,16 @@
+spring:
+  application.name: cooking-websrv
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jx_cooking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:jx_cooking}
+    password: ${DB_PASSWORD:jx_cooking_dev}
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 2s
+  flyway.locations: classpath:db/migration
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration.map-underscore-to-camel-case: true
+server.port: ${SERVER_PORT:8080}
