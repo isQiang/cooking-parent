@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.FeedbackMapper">
+ <resultMap id="FeedbackMap" type="com.cooking.dao.entity.FeedbackEntity">
+  <id property="id" column="id"/>
+  <result property="userId" column="user_id"/>
+  <result property="content" column="content"/>
+  <result property="adopted" column="adopted"/>
+  <result property="createdAt" column="created_at"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <select id="listByUser" resultMap="FeedbackMap">SELECT id, user_id, content, adopted, created_at, updated_at FROM feedbacks WHERE user_id = #{userId} ORDER BY created_at DESC, id DESC</select>
+ <select id="findById" resultMap="FeedbackMap">SELECT id, user_id, content, adopted, created_at, updated_at FROM feedbacks WHERE id = #{id} LIMIT 1</select>
+ <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO feedbacks (user_id, content, adopted) VALUES (#{userId}, #{content}, #{adopted})</insert>
+</mapper>

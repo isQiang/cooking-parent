@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.DishRatingMapper">
+ <resultMap id="RatingMap" type="com.cooking.dao.entity.DishRatingEntity">
+  <id property="id" column="id"/>
+  <result property="userId" column="user_id"/>
+  <result property="dishId" column="dish_id"/>
+  <result property="rating" column="rating"/>
+  <result property="createdAt" column="created_at"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <select id="listByUser" resultMap="RatingMap">SELECT id, user_id, dish_id, rating, created_at, updated_at FROM dish_ratings WHERE user_id = #{userId}</select>
+ <select id="findByUserAndDish" resultMap="RatingMap">SELECT id, user_id, dish_id, rating, created_at, updated_at FROM dish_ratings WHERE user_id = #{userId} AND dish_id = #{dishId} LIMIT 1</select>
+ <insert id="upsert">
+  INSERT INTO dish_ratings (user_id, dish_id, rating) VALUES (#{userId}, #{dishId}, #{rating}) AS new
+  ON DUPLICATE KEY UPDATE rating = new.rating, updated_at = CURRENT_TIMESTAMP
+ </insert>
+ <delete id="deleteByDishId">DELETE FROM dish_ratings WHERE dish_id = #{dishId}</delete>
+</mapper>

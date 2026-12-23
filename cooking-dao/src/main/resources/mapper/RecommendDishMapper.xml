@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.RecommendDishMapper">
+ <resultMap id="RecommendDishMap" type="com.cooking.dao.entity.RecommendDishEntity">
+  <id property="id" column="id"/>
+  <result property="name" column="name"/>
+  <result property="cuisine" column="cuisine"/>
+  <result property="category" column="category"/>
+  <result property="flavor" column="flavor"/>
+  <result property="spicy" column="spicy"/>
+  <result property="rating" column="rating"/>
+  <result property="ratingCount" column="rating_count"/>
+  <result property="description" column="description"/>
+  <result property="emoji" column="emoji"/>
+  <result property="gradient" column="gradient"/>
+  <result property="coverImage" column="cover_image"/>
+  <result property="ingredientImages" column="ingredient_images" typeHandler="com.cooking.dao.handler.StringListTypeHandler"/>
+  <result property="videoUrl" column="video_url"/>
+  <result property="sortOrder" column="sort_order"/>
+  <result property="status" column="status"/>
+  <result property="createdAt" column="created_at"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <sql id="cols">id, name, cuisine, category, flavor, spicy, rating, rating_count, description, emoji, gradient, cover_image, ingredient_images, video_url, sort_order, status, created_at, updated_at</sql>
+ <select id="listEnabled" resultMap="RecommendDishMap">SELECT <include refid="cols"/> FROM recommend_dishes WHERE status = 1 ORDER BY rating DESC, rating_count DESC, sort_order ASC, id ASC</select>
+ <select id="query" resultMap="RecommendDishMap">
+  SELECT <include refid="cols"/> FROM recommend_dishes
+  <where>
+   status = 1
+   <if test="keyword != null and keyword != ''">AND name LIKE CONCAT('%', #{keyword}, '%')</if>
+   <if test="category != null and category != '' and category != 'all'">AND category = #{category}</if>
+   <if test="spicy != null">AND spicy = #{spicy}</if>
+   <if test="flavor != null and flavor != '' and flavor != 'all'">AND flavor = #{flavor}</if>
+  </where>
+  ORDER BY rating DESC, rating_count DESC, sort_order ASC, id ASC
+ </select>
+ <select id="findById" resultMap="RecommendDishMap">SELECT <include refid="cols"/> FROM recommend_dishes WHERE id = #{id} LIMIT 1</select>
+ <select id="listByIds" resultMap="RecommendDishMap">
+  SELECT <include refid="cols"/> FROM recommend_dishes WHERE id IN
+  <foreach collection="ids" item="item" open="(" separator="," close=")">#{item}</foreach>
+ </select>
+</mapper>

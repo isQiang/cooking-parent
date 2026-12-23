@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.LevelRuleMapper">
+ <resultMap id="LevelRuleMap" type="com.cooking.dao.entity.LevelRuleEntity">
+  <id property="level" column="level"/>
+  <result property="label" column="label"/>
+  <result property="minPublished" column="min_published"/>
+  <result property="minAvgRating" column="min_avg_rating"/>
+ </resultMap>
+ <select id="listAll" resultMap="LevelRuleMap">SELECT level, label, min_published, min_avg_rating FROM level_rules ORDER BY level ASC</select>
+</mapper>

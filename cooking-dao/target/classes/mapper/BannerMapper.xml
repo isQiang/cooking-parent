@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.BannerMapper">
+ <resultMap id="BannerMap" type="com.cooking.dao.entity.BannerEntity">
+  <id property="id" column="id"/>
+  <result property="tag" column="tag"/>
+  <result property="title" column="title"/>
+  <result property="subtitle" column="subtitle"/>
+  <result property="emoji" column="emoji"/>
+  <result property="gradient" column="gradient"/>
+  <result property="imageUrl" column="image_url"/>
+  <result property="linkUrl" column="link_url"/>
+  <result property="sortOrder" column="sort_order"/>
+  <result property="status" column="status"/>
+  <result property="createdAt" column="created_at"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <select id="listEnabled" resultMap="BannerMap">
+  SELECT id, tag, title, subtitle, emoji, gradient, image_url, link_url, sort_order, status, created_at, updated_at
+  FROM banners WHERE status = 1 ORDER BY sort_order ASC, id ASC
+ </select>
+</mapper>

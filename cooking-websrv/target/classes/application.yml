@@ -1,0 +1,25 @@
+spring:
+  application.name: cooking-websrv
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jx_cooking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:jx_cooking}
+    password: ${DB_PASSWORD:jx_cooking_dev}
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 2s
+  flyway.locations: classpath:db/migration
+  servlet.multipart:
+    max-file-size: 60MB
+    max-request-size: 61MB
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration.map-underscore-to-camel-case: true
+server.port: ${SERVER_PORT:8080}
+cooking:
+  upload:
+    # 上传文件落盘目录（配菜图 / 流程图 / 视频 / 头像）
+    dir: ${COOKING_UPLOAD_DIR:./uploads}
+    # 返回给小程序的完整 URL 前缀，生产环境改为 HTTPS 域名（需配置 downloadFile 合法域名）
+    url-prefix: ${COOKING_UPLOAD_URL_PREFIX:http://localhost:8080/uploads}

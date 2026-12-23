@@ -12,9 +12,14 @@ import java.time.Instant;
 import java.util.HexFormat;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * 认证接口请求安全校验：时间窗 + HMAC-SHA256 签名 + nonce 防重放 + IP 限流。
+ * 签名密钥来自环境变量 COOKING_REQUEST_SECRET（生产环境必须设置）。
+ */
 @Service
 public class RequestSecurityService {
     private final StringRedisTemplate redis;
+    /** HMAC 签名密钥字节 */
     private final byte[] secret;
 
     public RequestSecurityService(StringRedisTemplate redis) {
@@ -22,6 +27,17 @@ public class RequestSecurityService {
         this.secret = System.getenv().getOrDefault("COOKING_REQUEST_SECRET", "change-this-request-secret").getBytes(StandardCharsets.UTF_8);
     }
 
+    /**
+     * 校验认证请求的合法性，任一环节不通过即抛业务异常：
+     * 时间戳 ±5 分钟 → nonce 长度 16~128 → 签名比对（常量时间）→ nonce 一次性 → 同 IP 每分钟 ≤10 次。
+     *
+     * @param timestamp 请求时间戳（秒级字符串）
+     * @param nonce     随机字符串
+     * @param signature 请求签名（十六进制）
+     * @param path      请求路径（参与签名）
+     * @param ip        客户端 IP（限流维度）
+     * @throws BusinessException 400 过期 / nonce 不合法；401 签名无效 / 重放；429 限流
+     */
     public void verify(String timestamp, String nonce, String signature, String path, String ip) {
         try {
             long ts = Long.parseLong(timestamp);
@@ -46,6 +62,13 @@ public class RequestSecurityService {
         }
     }
 
+    /**
+     * 常量时间字符串比较，防止计时攻击。
+     *
+     * @param a 期望值
+     * @param b 实际值
+     * @return 是否相等
+     */
     private boolean constantTime(String a, String b) {
         if (b == null || a.length() != b.length()) return false;
         int n = 0;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.AppConfigMapper">
+ <resultMap id="AppConfigMap" type="com.cooking.dao.entity.AppConfigEntity">
+  <id property="configKey" column="config_key"/>
+  <result property="configValue" column="config_value"/>
+  <result property="remark" column="remark"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <select id="findByKey" resultMap="AppConfigMap">SELECT config_key, config_value, remark, updated_at FROM app_configs WHERE config_key = #{configKey} LIMIT 1</select>
+</mapper>

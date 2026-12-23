@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.cooking.dao.mapper.UserMapper">
- <resultMap id="UserMap" type="com.cooking.dao.entity.UserEntity"><id property="id" column="id"/><result property="phone" column="phone"/><result property="username" column="username"/><result property="passwordHash" column="password_hash"/><result property="nickname" column="nickname"/><result property="createdAt" column="created_at"/><result property="updatedAt" column="updated_at"/></resultMap>
- <select id="findByUsername" resultMap="UserMap">SELECT id, phone, username, password_hash, nickname, created_at, updated_at FROM users WHERE username = #{username} LIMIT 1</select>
- <select id="findByPhone" resultMap="UserMap">SELECT id, phone, username, password_hash, nickname, created_at, updated_at FROM users WHERE phone = #{phone} LIMIT 1</select>
+ <resultMap id="UserMap" type="com.cooking.dao.entity.UserEntity"><id property="id" column="id"/><result property="phone" column="phone"/><result property="username" column="username"/><result property="passwordHash" column="password_hash"/><result property="nickname" column="nickname"/><result property="avatarUrl" column="avatar_url"/><result property="avatarText" column="avatar_text"/><result property="avatarGradient" column="avatar_gradient"/><result property="bio" column="bio"/><result property="openid" column="openid"/><result property="createdAt" column="created_at"/><result property="updatedAt" column="updated_at"/></resultMap>
+ <sql id="cols">id, phone, username, password_hash, nickname, avatar_url, avatar_text, avatar_gradient, bio, openid, created_at, updated_at</sql>
+ <select id="findByUsername" resultMap="UserMap">SELECT <include refid="cols"/> FROM users WHERE username = #{username} LIMIT 1</select>
+ <select id="findByPhone" resultMap="UserMap">SELECT <include refid="cols"/> FROM users WHERE phone = #{phone} LIMIT 1</select>
+ <select id="findByOpenid" resultMap="UserMap">SELECT <include refid="cols"/> FROM users WHERE openid = #{openid} LIMIT 1</select>
+ <select id="findById" resultMap="UserMap">SELECT <include refid="cols"/> FROM users WHERE id = #{id} LIMIT 1</select>
+ <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO users
+  <trim prefix="(" suffix=")" suffixOverrides=",">
+   <if test="phone != null">phone,</if>
+   <if test="username != null">username,</if>
+   <if test="passwordHash != null">password_hash,</if>
+   <if test="nickname != null">nickname,</if>
+   <if test="avatarUrl != null">avatar_url,</if>
+   <if test="avatarText != null">avatar_text,</if>
+   <if test="avatarGradient != null">avatar_gradient,</if>
+   <if test="bio != null">bio,</if>
+   <if test="openid != null">openid,</if>
+  </trim>
+  <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+   <if test="phone != null">#{phone},</if>
+   <if test="username != null">#{username},</if>
+   <if test="passwordHash != null">#{passwordHash},</if>
+   <if test="nickname != null">#{nickname},</if>
+   <if test="avatarUrl != null">#{avatarUrl},</if>
+   <if test="avatarText != null">#{avatarText},</if>
+   <if test="avatarGradient != null">#{avatarGradient},</if>
+   <if test="bio != null">#{bio},</if>
+   <if test="openid != null">#{openid},</if>
+  </trim>
+ </insert>
+ <update id="updatePassword">UPDATE users SET password_hash = #{passwordHash} WHERE id = #{userId}</update>
+ <update id="updateProfile">
+  UPDATE users SET nickname = #{nickname}, bio = #{bio}, avatar_url = #{avatarUrl}, avatar_text = #{avatarText} WHERE id = #{userId}
+ </update>
 </mapper>

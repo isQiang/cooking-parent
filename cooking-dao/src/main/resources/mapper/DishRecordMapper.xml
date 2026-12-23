@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.DishRecordMapper">
+ <resultMap id="DishRecordMap" type="com.cooking.dao.entity.DishRecordEntity">
+  <id property="id" column="id"/>
+  <result property="userId" column="user_id"/>
+  <result property="name" column="name"/>
+  <result property="category" column="category"/>
+  <result property="spicy" column="spicy"/>
+  <result property="rating" column="rating"/>
+  <result property="note" column="note"/>
+  <result property="images" column="images" typeHandler="com.cooking.dao.handler.StringListTypeHandler"/>
+  <result property="steps" column="steps" typeHandler="com.cooking.dao.handler.StringListTypeHandler"/>
+  <result property="video" column="video"/>
+  <result property="isPublic" column="is_public"/>
+  <result property="isSpecialty" column="is_specialty"/>
+  <result property="createdAt" column="created_at"/>
+  <result property="updatedAt" column="updated_at"/>
+ </resultMap>
+ <sql id="cols">id, user_id, name, category, spicy, rating, note, images, steps, video, is_public, is_specialty, created_at, updated_at</sql>
+ <select id="listByUser" resultMap="DishRecordMap">SELECT <include refid="cols"/> FROM dish_records WHERE user_id = #{userId} ORDER BY created_at DESC, id DESC</select>
+ <select id="listPublicByUser" resultMap="DishRecordMap">SELECT <include refid="cols"/> FROM dish_records WHERE user_id = #{userId} AND is_public = 1 ORDER BY created_at DESC, id DESC</select>
+ <select id="listSpecialties" resultMap="DishRecordMap">SELECT <include refid="cols"/> FROM dish_records WHERE user_id = #{userId} AND is_specialty = 1 ORDER BY created_at DESC, id DESC</select>
+ <select id="findByIdAndUser" resultMap="DishRecordMap">SELECT <include refid="cols"/> FROM dish_records WHERE id = #{id} AND user_id = #{userId} LIMIT 1</select>
+ <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO dish_records (user_id, name, category, spicy, rating, note, images, steps, video, is_public, is_specialty)
+  VALUES (#{userId}, #{name}, #{category}, #{spicy}, #{rating}, #{note},
+   #{images,typeHandler=com.cooking.dao.handler.StringListTypeHandler},
+   #{steps,typeHandler=com.cooking.dao.handler.StringListTypeHandler},
+   #{video}, #{isPublic}, #{isSpecialty})
+ </insert>
+ <update id="update">
+  UPDATE dish_records SET name = #{name}, category = #{category}, spicy = #{spicy}, rating = #{rating}, note = #{note},
+   images = #{images,typeHandler=com.cooking.dao.handler.StringListTypeHandler},
+   steps = #{steps,typeHandler=com.cooking.dao.handler.StringListTypeHandler},
+   video = #{video}
+  WHERE id = #{id} AND user_id = #{userId}
+ </update>
+ <delete id="deleteByIdAndUser">DELETE FROM dish_records WHERE id = #{id} AND user_id = #{userId}</delete>
+ <update id="updatePublic">UPDATE dish_records SET is_public = #{isPublic} WHERE id = #{id} AND user_id = #{userId}</update>
+ <update id="updateSpecialty">UPDATE dish_records SET is_specialty = #{isSpecialty} WHERE id = #{id} AND user_id = #{userId}</update>
+ <update id="updateRating">UPDATE dish_records SET rating = #{rating} WHERE id = #{id} AND user_id = #{userId}</update>
+ <select id="countSpecialty" resultType="int">SELECT COUNT(*) FROM dish_records WHERE user_id = #{userId} AND is_specialty = 1</select>
+</mapper>
