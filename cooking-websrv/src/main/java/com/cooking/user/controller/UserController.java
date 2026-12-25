@@ -2,6 +2,7 @@ package com.cooking.user.controller;
 
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
+import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.user.dto.UserProfileDto;
 import com.cooking.user.dto.UserStatsDto;
@@ -32,6 +33,7 @@ public class UserController {
      * @param session 登录会话
      * @return 资料（UserProfile 结构，joinedAt 为毫秒时间戳）
      */
+    @RequirePermission("user:profile:view")
     @GetMapping("/profile")
     public ApiResponse<UserProfileDto> profile(LoginSession session) {
         return ApiResponse.ok(users.profile(session.userId()));
@@ -46,6 +48,7 @@ public class UserController {
      * @param request 资料补丁 { nickname?, bio?, avatarUrl?, avatarText? }
      * @return 更新后的完整资料
      */
+    @RequirePermission("user:profile:update")
     @PutMapping("/profile")
     public ApiResponse<UserProfileDto> updateProfile(LoginSession session, @RequestBody ProfilePatchRequest request) {
         return ApiResponse.ok(users.updateProfile(session.userId(), request.nickname(), request.bio(), request.avatarUrl()));
@@ -58,6 +61,7 @@ public class UserController {
      * @param session 登录会话
      * @return 统计与等级信息
      */
+    @RequirePermission("user:stats:view")
     @GetMapping("/stats")
     public ApiResponse<UserStatsDto> stats(LoginSession session) {
         return ApiResponse.ok(users.stats(session.userId()));

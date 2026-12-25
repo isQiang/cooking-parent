@@ -4,6 +4,8 @@ import com.cooking.dao.entity.UserEntity;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * 用户表 Mapper，SQL 见 resources/mapper/UserMapper.xml。
  */
@@ -48,6 +50,24 @@ public interface UserMapper {
      * @return 影响行数
      */
     int insert(UserEntity user);
+
+    /**
+     * 分页查询用户（管理端用户列表，按 id 倒序）。
+     *
+     * @param keyword 关键词（匹配用户名 / 昵称 / 手机号；为空表示不限）
+     * @param offset  偏移量（从 0 开始）
+     * @param limit   每页数量
+     * @return 用户列表
+     */
+    List<UserEntity> page(@Param("keyword") String keyword, @Param("offset") int offset, @Param("limit") int limit);
+
+    /**
+     * 统计符合条件的用户数量（管理端分页总数）。
+     *
+     * @param keyword 关键词（匹配用户名 / 昵称 / 手机号；为空表示不限）
+     * @return 用户总数
+     */
+    long count(@Param("keyword") String keyword);
 
     /**
      * 更新密码哈希。

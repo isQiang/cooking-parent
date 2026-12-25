@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.SysRoleMapper">
+    <resultMap id="SysRoleMap" type="com.cooking.dao.entity.SysRoleEntity">
+        <id property="id" column="id"/>
+        <result property="roleCode" column="role_code"/>
+        <result property="roleName" column="role_name"/>
+        <result property="description" column="description"/>
+        <result property="builtIn" column="built_in"/>
+        <result property="enabled" column="status"/>
+        <result property="sort" column="sort"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="cols">id, role_code, role_name, description, built_in, status, sort, created_at, updated_at</sql>
+
+    <select id="listAll" resultMap="SysRoleMap">
+        SELECT <include refid="cols"/> FROM sys_role ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="findById" resultMap="SysRoleMap">
+        SELECT <include refid="cols"/> FROM sys_role WHERE id = #{id} LIMIT 1
+    </select>
+
+    <select id="findByCode" resultMap="SysRoleMap">
+        SELECT <include refid="cols"/> FROM sys_role WHERE role_code = #{roleCode} LIMIT 1
+    </select>
+
+    <select id="listByUserId" resultMap="SysRoleMap">
+        SELECT r.id, r.role_code, r.role_name, r.description, r.built_in, r.status, r.sort, r.created_at, r.updated_at
+        FROM sys_role r
+        JOIN sys_user_role ur ON ur.role_id = r.id
+        WHERE ur.user_id = #{userId} AND r.status = 1
+        ORDER BY r.sort ASC, r.id ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_role (role_code, role_name, description, built_in, status, sort)
+        VALUES (#{roleCode}, #{roleName}, #{description}, #{builtIn}, #{enabled}, #{sort})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_role
+        SET role_name = #{roleName}, description = #{description}, sort = #{sort}, status = #{enabled}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_role WHERE id = #{id}
+    </delete>
+</mapper>

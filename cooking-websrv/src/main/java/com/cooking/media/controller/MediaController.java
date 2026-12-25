@@ -1,6 +1,7 @@
 package com.cooking.media.controller;
 
 import com.cooking.base.session.RequireLogin;
+import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.media.dto.MediaUploadDto;
 import com.cooking.media.service.MediaService;
@@ -34,6 +35,7 @@ public class MediaController {
      * @param type 类型：image（默认，配菜图 / 流程图 / 头像）/ video（流程视频）
      * @return 上传结果 { url, size, type }；400 类型不符 / 超出体积
      */
+    @RequirePermission("media:upload")
     @PostMapping("/upload")
     public ApiResponse<MediaUploadDto> upload(@RequestParam("file") MultipartFile file,
                                               @RequestParam(value = "type", defaultValue = "image") String type) {

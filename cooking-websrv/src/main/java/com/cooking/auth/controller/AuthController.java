@@ -4,17 +4,21 @@ import com.cooking.auth.service.AuthService;
 import com.cooking.auth.service.RequestSecurityService;
 import com.cooking.auth.service.WechatAuthService;
 import com.cooking.base.dto.LoginResult;
+import com.cooking.base.session.LoginSession;
+import com.cooking.base.session.RequireLogin;
 import com.cooking.base.web.RequestHeaders;
 import com.cooking.common.api.ApiResponse;
+import com.cooking.rbac.dto.MeDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * 认证接口：短信验证码 / 短信登录 / 密码登录 / 注册 / 微信登录。
- * 所有接口都要求 X-Cooking-Timestamp / X-Cooking-Nonce / X-Cooking-Sign 签名头，
- * 由 RequestSecurityService 校验（时间窗 + 防重放 + IP 限流）。
+ * 认证接口：微信静默登录 / 短信验证码 / 短信登录 / 密码登录 / 注册 / 当前用户信息 / 注销。
+ * 发验证码、登录、注册接口要求 X-Cooking-Timestamp / X-Cooking-Nonce / X-Cooking-Sign 签名头，
+ * 由 RequestSecurityService 校验（时间窗 + 防重放 + IP 限流）；
+ * me / logout 由 Authorization: Bearer 令牌保护（@RequireLogin），不需要签名头。
  */
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -120,15 +124,17 @@ public class AuthController {
     }
 
     /**
-     * 微信小程序登录：wx.login 的 code 换取令牌（首次登录自动注册）。
+     * 微信小程序静默登录：wx.login 的 code 换取令牌（首次登录自动注册并授予默认角色 ROLE_USER）。
      * POST /api/v1/auth/login/wechat。
+     * 未配置小程序凭据时，本地默认启用模拟登录（见 cooking.wechat.mock-enabled）；
+     * 配置了 COOKING_WX_APPID / COOKING_WX_SECRET 后走真实 code2session。
      *
      * @param ts    请求时间戳（秒）
      * @param nonce 随机字符串
      * @param sign  HMAC-SHA256 签名
      * @param req   请求体 { code }
      * @param ip    客户端 IP
-     * @return 登录结果；401 code 无效；500 服务端未配置微信 appid / secret
+     * @return 登录结果（token / 有效期 / 用户信息 / 角色 / 权限标识）；401 code 无效；500 未配置微信凭据或微信服务异常
      */
     @PostMapping("/login/wechat")
     public ApiResponse<LoginResult> wechat(
@@ -139,6 +145,35 @@ public class AuthController {
             @RequestHeader(value = "X-Forwarded-For", defaultValue = "unknown") String ip) {
         security.verify(ts, nonce, sign, "/api/v1/auth/login/wechat", ip);
         return ApiResponse.ok(wechatAuth.login(req.code()));
+    }
+
+    /**
+     * 当前登录用户信息：基础资料 + 角色编码 + 权限标识 + 可见菜单树（小程序 / 管理端权限渲染用）。
+     * GET /api/v1/auth/me，需登录（Authorization: Bearer）。
+     *
+     * @param session 登录会话
+     * @return 当前用户信息
+     */
+    @GetMapping("/me")
+    @RequireLogin
+    public ApiResponse<MeDto> me(LoginSession session) {
+        return ApiResponse.ok(auth.me(session.userId()));
+    }
+
+    /**
+     * 注销当前令牌：把令牌 jti 写入 Redis 黑名单（TTL 至令牌过期），之后携带该令牌请求一律 401。
+     * POST /api/v1/auth/logout，需登录。
+     *
+     * @param authorization 请求头 Authorization: Bearer &lt;token&gt;
+     * @return 空响应
+     */
+    @PostMapping("/logout")
+    @RequireLogin
+    public ApiResponse<Void> logout(@RequestHeader(value = "Authorization", required = false) String authorization) {
+        if (authorization != null && authorization.startsWith("Bearer ")) {
+            auth.logout(authorization.substring(7).trim());
+        }
+        return ApiResponse.ok();
     }
 
     /**

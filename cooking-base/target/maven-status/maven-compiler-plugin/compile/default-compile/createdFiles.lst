@@ -1,6 +1,8 @@
 com/cooking/base/web/ResponseHeaders.class
 com/cooking/base/session/SessionAttributes.class
+com/cooking/base/session/RequireRole.class
 com/cooking/base/session/LoginSession.class
+com/cooking/base/session/RequirePermission.class
 com/cooking/base/dto/LoginResult.class
 com/cooking/base/session/LoginSessionArgumentResolver.class
 com/cooking/base/web/RequestHeaders.class

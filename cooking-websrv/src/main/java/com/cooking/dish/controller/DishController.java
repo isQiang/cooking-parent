@@ -2,6 +2,7 @@ package com.cooking.dish.controller;
 
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
+import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.dish.dto.DishRecordDto;
 import com.cooking.dish.dto.DishSaveRequest;
@@ -41,6 +42,7 @@ public class DishController {
      * @param session 登录会话
      * @return 记录列表（DishRecord[] 结构）
      */
+    @RequirePermission("dish:list")
     @GetMapping
     public ApiResponse<List<DishRecordDto>> list(LoginSession session) {
         return ApiResponse.ok(dishes.list(session.userId()));
@@ -54,6 +56,7 @@ public class DishController {
      * @param request 记录内容（NewDishInput 结构）
      * @return 完整记录（含服务端生成的 id 与创建时间）
      */
+    @RequirePermission("dish:create")
     @PostMapping
     public ApiResponse<DishRecordDto> create(LoginSession session, @Valid @RequestBody DishSaveRequest request) {
         return ApiResponse.ok(dishes.create(session.userId(), request));
@@ -66,6 +69,7 @@ public class DishController {
      * @param session 登录会话
      * @return 菜品视图列表（创建时间倒序）
      */
+    @RequirePermission("dish:list")
     @GetMapping("/specialties")
     public ApiResponse<List<DishViewDto>> specialties(LoginSession session) {
         return ApiResponse.ok(dishes.specialties(session.userId()));
@@ -80,6 +84,7 @@ public class DishController {
      * @param request 新的记录内容
      * @return 更新后的记录；404 记录不存在；403 当前状态不允许编辑
      */
+    @RequirePermission("dish:update")
     @PutMapping("/{id}")
     public ApiResponse<DishRecordDto> update(LoginSession session, @PathVariable("id") Long id,
                                              @Valid @RequestBody DishSaveRequest request) {
@@ -94,6 +99,7 @@ public class DishController {
      * @param id      记录 id
      * @return 空响应；404 记录不存在
      */
+    @RequirePermission("dish:delete")
     @DeleteMapping("/{id}")
     public ApiResponse<Void> delete(LoginSession session, @PathVariable("id") Long id) {
         dishes.delete(session.userId(), id);
@@ -109,6 +115,7 @@ public class DishController {
      * @param request 开关状态 { isPublic }
      * @return 更新后的记录；404 记录不存在
      */
+    @RequirePermission("dish:public")
     @PutMapping("/{id}/public")
     public ApiResponse<DishRecordDto> setPublic(LoginSession session, @PathVariable("id") Long id,
                                                 @Valid @RequestBody PublicRequest request) {
@@ -124,6 +131,7 @@ public class DishController {
      * @param request 开关状态 { isSpecialty }
      * @return 更新后的记录；404 记录不存在；400 已达上限（提示联系管理员扩容）
      */
+    @RequirePermission("dish:specialty")
     @PutMapping("/{id}/specialty")
     public ApiResponse<DishRecordDto> setSpecialty(LoginSession session, @PathVariable("id") Long id,
                                                    @Valid @RequestBody SpecialtyRequest request) {

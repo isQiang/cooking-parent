@@ -1,25 +1,41 @@
 spring:
   application.name: cooking-websrv
   datasource:
+    # 本地开发默认连接本机 MySQL（3306），账号 root / Yuan1314@，库名 jx_cooking
     url: ${DB_URL:jdbc:mysql://localhost:3306/jx_cooking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
-    username: ${DB_USERNAME:jx_cooking}
-    password: ${DB_PASSWORD:jx_cooking_dev}
+    username: ${DB_USERNAME:root}
+    password: "${DB_PASSWORD:Yuan1314@}"
   data.redis:
     host: ${REDIS_HOST:localhost}
     port: ${REDIS_PORT:6379}
-    password: ${REDIS_PASSWORD:}
+    password: "${REDIS_PASSWORD:Yuan1314@}"
     timeout: 2s
-  flyway.locations: classpath:db/migration
+  flyway:
+    locations: classpath:db/migration
+    # 本地库已手工执行过建表脚本、没有 flyway_schema_history 时，自动以 V2 为基线跳过 V1/V2；
+    # 全新的空库仍会正常依次执行 V1、V2
+    baseline-on-migrate: true
+    baseline-version: 2
   servlet.multipart:
     max-file-size: 60MB
     max-request-size: 61MB
 mybatis:
   mapper-locations: classpath*:mapper/*.xml
   configuration.map-underscore-to-camel-case: true
-server.port: ${SERVER_PORT:8080}
+server:
+  port: ${SERVER_PORT:8080}
+  # 统一路由前缀：所有接口 / 静态资源路径前都带 /cooking，如 /cooking/api/v1/health
+  servlet:
+    context-path: "${SERVER_CONTEXT_PATH:/cooking}"
 cooking:
   upload:
     # 上传文件落盘目录（配菜图 / 流程图 / 视频 / 头像）
     dir: ${COOKING_UPLOAD_DIR:./uploads}
-    # 返回给小程序的完整 URL 前缀，生产环境改为 HTTPS 域名（需配置 downloadFile 合法域名）
-    url-prefix: ${COOKING_UPLOAD_URL_PREFIX:http://localhost:8080/uploads}
+    # 返回给小程序的完整 URL 前缀，生产环境改为 HTTPS 域名（需配置 downloadFile 合法域名）；需包含 context-path
+    url-prefix: "${COOKING_UPLOAD_URL_PREFIX:http://localhost:8080/cooking/uploads}"
+  wechat:
+    # 微信小程序静默登录凭据（小程序后台 → 开发管理 → 开发设置）；生产环境务必配置
+    appid: "${COOKING_WX_APPID:}"
+    secret: "${COOKING_WX_SECRET:}"
+    # 未配置 appid/secret 时是否允许本地模拟静默登录（测试账号 openid=mock_dev_user，code 传 mock:<name> 可模拟其他账号）；配置真实凭据后本开关自动失效
+    mock-enabled: ${COOKING_WX_MOCK:true}

@@ -32,6 +32,24 @@
    <if test="openid != null">#{openid},</if>
   </trim>
  </insert>
+ <select id="page" resultMap="UserMap">
+  SELECT <include refid="cols"/> FROM users
+  <where>
+   <if test="keyword != null and keyword != ''">
+    (username LIKE CONCAT('%', #{keyword}, '%') OR nickname LIKE CONCAT('%', #{keyword}, '%') OR phone LIKE CONCAT('%', #{keyword}, '%'))
+   </if>
+  </where>
+  ORDER BY id DESC
+  LIMIT #{limit} OFFSET #{offset}
+ </select>
+ <select id="count" resultType="long">
+  SELECT COUNT(*) FROM users
+  <where>
+   <if test="keyword != null and keyword != ''">
+    (username LIKE CONCAT('%', #{keyword}, '%') OR nickname LIKE CONCAT('%', #{keyword}, '%') OR phone LIKE CONCAT('%', #{keyword}, '%'))
+   </if>
+  </where>
+ </select>
  <update id="updatePassword">UPDATE users SET password_hash = #{passwordHash} WHERE id = #{userId}</update>
  <update id="updateProfile">
   UPDATE users SET nickname = #{nickname}, bio = #{bio}, avatar_url = #{avatarUrl}, avatar_text = #{avatarText} WHERE id = #{userId}

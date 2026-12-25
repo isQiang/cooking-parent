@@ -11,6 +11,8 @@ public enum ResultCode {
     BAD_REQUEST(400, "请求参数不合法"),
     /** 未授权（未登录 / token 无效 / 签名错误） */
     UNAUTHORIZED(401, "未授权"),
+    /** 已登录但无权限访问（缺少接口所需角色或权限标识） */
+    FORBIDDEN(403, "无权限访问"),
     /** 请求过于频繁（限流） */
     TOO_MANY_REQUESTS(429, "请求过于频繁"),
     /** 服务器内部错误 */

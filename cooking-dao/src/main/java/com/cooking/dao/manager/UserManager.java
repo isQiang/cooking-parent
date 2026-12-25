@@ -4,6 +4,8 @@ import com.cooking.dao.entity.UserEntity;
 import com.cooking.dao.mapper.UserMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 /**
  * 用户数据访问管理器：Service 层统一通过 Manager 访问数据库（不直接注入 Mapper）。
  */
@@ -38,6 +40,16 @@ public class UserManager {
     /** 插入用户并回填自增 id，返回影响行数 */
     public int insert(UserEntity user) {
         return mapper.insert(user);
+    }
+
+    /** 分页查询用户（管理端，keyword 匹配用户名 / 昵称 / 手机号，按 id 倒序） */
+    public List<UserEntity> page(String keyword, int offset, int limit) {
+        return mapper.page(keyword, offset, limit);
+    }
+
+    /** 统计符合条件的用户数量（管理端分页总数） */
+    public long count(String keyword) {
+        return mapper.count(keyword);
     }
 
     /** 更新密码哈希 */

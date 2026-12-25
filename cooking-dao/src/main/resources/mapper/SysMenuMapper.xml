@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cooking.dao.mapper.SysMenuMapper">
+    <resultMap id="SysMenuMap" type="com.cooking.dao.entity.SysMenuEntity">
+        <id property="id" column="id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="menuCode" column="menu_code"/>
+        <result property="menuName" column="menu_name"/>
+        <result property="menuType" column="menu_type"/>
+        <result property="path" column="path"/>
+        <result property="icon" column="icon"/>
+        <result property="permission" column="permission"/>
+        <result property="sort" column="sort"/>
+        <result property="visible" column="visible"/>
+        <result property="enabled" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="cols">id, parent_id, menu_code, menu_name, menu_type, path, icon, permission, sort, visible, status, created_at, updated_at</sql>
+
+    <select id="listAll" resultMap="SysMenuMap">
+        SELECT <include refid="cols"/> FROM sys_menu ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="findById" resultMap="SysMenuMap">
+        SELECT <include refid="cols"/> FROM sys_menu WHERE id = #{id} LIMIT 1
+    </select>
+
+    <select id="findByCode" resultMap="SysMenuMap">
+        SELECT <include refid="cols"/> FROM sys_menu WHERE menu_code = #{menuCode} LIMIT 1
+    </select>
+
+    <select id="listByUserId" resultMap="SysMenuMap">
+        SELECT DISTINCT m.id, m.parent_id, m.menu_code, m.menu_name, m.menu_type, m.path, m.icon, m.permission,
+                        m.sort, m.visible, m.status, m.created_at, m.updated_at
+        FROM sys_menu m
+        JOIN sys_role_menu rm ON rm.menu_id = m.id
+        JOIN sys_user_role ur ON ur.role_id = rm.role_id
+        JOIN sys_role r ON r.id = ur.role_id AND r.status = 1
+        WHERE ur.user_id = #{userId} AND m.status = 1
+        ORDER BY m.sort ASC, m.id ASC
+    </select>
+
+    <select id="countByParentId" resultType="int">
+        SELECT COUNT(*) FROM sys_menu WHERE parent_id = #{parentId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_menu (parent_id, menu_code, menu_name, menu_type, path, icon, permission, sort, visible, status)
+        VALUES (#{parentId}, #{menuCode}, #{menuName}, #{menuType}, #{path}, #{icon}, #{permission}, #{sort}, #{visible}, #{enabled})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_menu
+        SET parent_id = #{parentId}, menu_code = #{menuCode}, menu_name = #{menuName}, menu_type = #{menuType},
+            path = #{path}, icon = #{icon}, permission = #{permission}, sort = #{sort},
+            visible = #{visible}, status = #{enabled}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_menu WHERE id = #{id}
+    </delete>
+</mapper>

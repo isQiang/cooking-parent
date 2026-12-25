@@ -8,6 +8,10 @@
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/FeedbackEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/LevelRuleEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/RecommendDishEntity.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/SysMenuEntity.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/SysRoleEntity.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/SysRoleMenuEntity.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/SysUserRoleEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/UserEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/handler/StringListTypeHandler.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/AnnouncementManager.java
@@ -20,6 +24,10 @@
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/LevelRuleManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/RatingManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/RecommendDishManager.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/SysMenuManager.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/SysRoleManager.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/SysRoleMenuManager.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/SysUserRoleManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/UserManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/AnnouncementMapper.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/AppConfigMapper.java
@@ -31,4 +39,8 @@
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/FeedbackMapper.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/LevelRuleMapper.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/RecommendDishMapper.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/SysMenuMapper.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/SysRoleMapper.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/SysRoleMenuMapper.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/SysUserRoleMapper.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/mapper/UserMapper.java

@@ -2,6 +2,7 @@ package com.cooking.favorite.controller;
 
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
+import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.favorite.dto.FavoriteToggleDto;
 import com.cooking.favorite.service.FavoriteService;
@@ -37,6 +38,7 @@ public class FavoriteController {
      * @param request 请求体 { dishId }
      * @return 切换后的状态 { favorited }；404 菜品不存在
      */
+    @RequirePermission("favorite:toggle")
     @PostMapping("/toggle")
     public ApiResponse<FavoriteToggleDto> toggle(LoginSession session, @Valid @RequestBody ToggleRequest request) {
         return ApiResponse.ok(favorites.toggle(session.userId(), request.dishId()));
@@ -49,6 +51,7 @@ public class FavoriteController {
      * @param session 登录会话
      * @return 菜品视图列表（RecommendDishView[] 结构）
      */
+    @RequirePermission("favorite:list")
     @GetMapping
     public ApiResponse<List<DishViewDto>> list(LoginSession session) {
         return ApiResponse.ok(favorites.list(session.userId()));
@@ -61,6 +64,7 @@ public class FavoriteController {
      * @param session 登录会话
      * @return 统一菜品 id 列表
      */
+    @RequirePermission("favorite:list")
     @GetMapping("/ids")
     public ApiResponse<List<String>> ids(LoginSession session) {
         return ApiResponse.ok(favorites.ids(session.userId()));

@@ -2,6 +2,7 @@ package com.cooking.rating.controller;
 
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
+import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.rating.service.RatingService;
@@ -37,6 +38,7 @@ public class RatingController {
      * @param request 请求体 { dishId, rating }
      * @return 更新后的菜品视图；404 菜品不存在
      */
+    @RequirePermission("rating:create")
     @PostMapping
     public ApiResponse<DishViewDto> rate(LoginSession session, @Valid @RequestBody RateRequest request) {
         return ApiResponse.ok(ratings.rate(session.userId(), request.dishId(), request.rating()));

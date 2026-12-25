@@ -48,6 +48,17 @@ public final class RedisKey {
     }
 
     /**
+     * 已注销令牌黑名单（value 为 1，过期时间与令牌剩余有效期一致）。
+     * 对应 JWT 的 jti，拦截器解析令牌时命中黑名单即视为无效。
+     *
+     * @param jti 令牌唯一标识（JWT ID）
+     * @return cooking:auth:token:blacklist:{jti}
+     */
+    public static String tokenBlacklist(String jti) {
+        return "cooking:auth:token:blacklist:" + jti;
+    }
+
+    /**
      * 登录会话（预留：当前 JWT 无状态校验，未使用 Redis 会话）。
      *
      * @param id 会话标识
