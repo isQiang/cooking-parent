@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.DishRecordEntity;
 import com.cooking.dao.mapper.DishRecordMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class DishRecordManager {
-    private final DishRecordMapper mapper;
-
-    public DishRecordManager(DishRecordMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private DishRecordMapper mapper;
 
     /** 用户全部记录，创建时间倒序 */
     public List<DishRecordEntity> listByUser(Long userId) {

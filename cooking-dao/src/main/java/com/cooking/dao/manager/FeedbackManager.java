@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.FeedbackEntity;
 import com.cooking.dao.mapper.FeedbackMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class FeedbackManager {
-    private final FeedbackMapper mapper;
-
-    public FeedbackManager(FeedbackMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private FeedbackMapper mapper;
 
     /** 用户意见列表，提交时间倒序 */
     public List<FeedbackEntity> listByUser(Long userId) {

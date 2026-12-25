@@ -7,6 +7,7 @@ import com.cooking.dao.manager.SysMenuManager;
 import com.cooking.dao.manager.SysRoleManager;
 import com.cooking.dao.manager.SysUserRoleManager;
 import com.cooking.rbac.dto.MenuDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -32,15 +33,12 @@ public class PermissionService {
     /** 默认角色编码：新注册 / 首次登录且无任何角色的用户自动授予 */
     public static final String ROLE_USER = "ROLE_USER";
 
-    private final SysRoleManager roles;
-    private final SysMenuManager menus;
-    private final SysUserRoleManager userRoles;
-
-    public PermissionService(SysRoleManager roles, SysMenuManager menus, SysUserRoleManager userRoles) {
-        this.roles = roles;
-        this.menus = menus;
-        this.userRoles = userRoles;
-    }
+    @Autowired
+    private SysRoleManager roles;
+    @Autowired
+    private SysMenuManager menus;
+    @Autowired
+    private SysUserRoleManager userRoles;
 
     /**
      * 查询用户生效中的角色编码列表（只含启用角色，按 sort 升序）。

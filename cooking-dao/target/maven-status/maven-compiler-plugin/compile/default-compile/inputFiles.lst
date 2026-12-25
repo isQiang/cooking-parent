@@ -14,6 +14,7 @@
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/SysUserRoleEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/entity/UserEntity.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/handler/StringListTypeHandler.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/interceptor/SqlLogInterceptor.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/AnnouncementManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/AppConfigManager.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-dao/src/main/java/com/cooking/dao/manager/BannerManager.java

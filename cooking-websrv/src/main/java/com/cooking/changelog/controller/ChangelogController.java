@@ -3,6 +3,7 @@ package com.cooking.changelog.controller;
 import com.cooking.changelog.dto.ChangelogDto;
 import com.cooking.changelog.service.ChangelogService;
 import com.cooking.common.api.ApiResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,11 +16,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/changelog")
 public class ChangelogController {
-    private final ChangelogService changelogs;
-
-    public ChangelogController(ChangelogService changelogs) {
-        this.changelogs = changelogs;
-    }
+    @Autowired
+    private ChangelogService changelogs;
 
     /**
      * 版本更新列表（新版本在前）。

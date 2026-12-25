@@ -9,6 +9,7 @@ import com.cooking.dao.manager.SysUserRoleManager;
 import com.cooking.dao.manager.UserManager;
 import com.cooking.rbac.dto.AdminUserDto;
 import com.cooking.rbac.dto.PageDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -28,15 +29,12 @@ public class UserRoleService {
     /** 每页数量上限 */
     private static final int MAX_PAGE_SIZE = 100;
 
-    private final UserManager users;
-    private final SysRoleManager roles;
-    private final SysUserRoleManager userRoles;
-
-    public UserRoleService(UserManager users, SysRoleManager roles, SysUserRoleManager userRoles) {
-        this.users = users;
-        this.roles = roles;
-        this.userRoles = userRoles;
-    }
+    @Autowired
+    private UserManager users;
+    @Autowired
+    private SysRoleManager roles;
+    @Autowired
+    private SysUserRoleManager userRoles;
 
     /**
      * 分页查询用户列表（附带每个用户已绑定的角色 id 与角色编码）。

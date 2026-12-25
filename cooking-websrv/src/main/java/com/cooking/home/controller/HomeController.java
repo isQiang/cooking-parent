@@ -7,6 +7,7 @@ import com.cooking.home.dto.DishViewDto;
 import com.cooking.home.dto.HomeDishPageDto;
 import com.cooking.home.service.HomeService;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,11 +23,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/home")
 public class HomeController {
-    private final HomeService home;
-
-    public HomeController(HomeService home) {
-        this.home = home;
-    }
+    @Autowired
+    private HomeService home;
 
     /**
      * 轮播图列表。

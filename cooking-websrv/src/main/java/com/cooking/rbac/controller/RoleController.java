@@ -2,12 +2,14 @@ package com.cooking.rbac.controller;
 
 import com.cooking.base.session.RequireLogin;
 import com.cooking.base.session.RequirePermission;
+import com.cooking.base.web.RepeatSubmit;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.rbac.dto.RoleDto;
 import com.cooking.rbac.dto.RoleSaveRequest;
 import com.cooking.rbac.service.RoleService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,11 +30,8 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/roles")
 @RequireLogin
 public class RoleController {
-    private final RoleService roles;
-
-    public RoleController(RoleService roles) {
-        this.roles = roles;
-    }
+    @Autowired
+    private RoleService roles;
 
     /**
      * 查询全部角色（含停用，按 sort、id 升序）。
@@ -67,6 +66,7 @@ public class RoleController {
      * @return 新建后的角色
      */
     @RequirePermission("admin:role:create")
+    @RepeatSubmit
     @PostMapping
     public ApiResponse<RoleDto> create(@RequestBody RoleSaveRequest request) {
         return ApiResponse.ok(roles.create(request));
@@ -81,6 +81,7 @@ public class RoleController {
      * @return 更新后的角色
      */
     @RequirePermission("admin:role:update")
+    @RepeatSubmit
     @PutMapping("/{id}")
     public ApiResponse<RoleDto> update(@PathVariable("id") Long id, @RequestBody RoleSaveRequest request) {
         return ApiResponse.ok(roles.update(id, request));
@@ -122,6 +123,7 @@ public class RoleController {
      * @return 实际生效的菜单 id 列表
      */
     @RequirePermission("admin:role:menu")
+    @RepeatSubmit
     @PutMapping("/{id}/menus")
     public ApiResponse<List<Long>> assignMenus(@PathVariable("id") Long id,
                                                @Valid @RequestBody AssignMenusRequest request) {

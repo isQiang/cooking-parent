@@ -4,6 +4,7 @@ import com.cooking.common.exception.BusinessException;
 import com.cooking.dao.entity.FeedbackEntity;
 import com.cooking.dao.manager.FeedbackManager;
 import com.cooking.feedback.dto.FeedbackDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,11 +18,8 @@ public class FeedbackService {
     /** 意见内容最大字数 */
     public static final int MAX_LENGTH = 200;
 
-    private final FeedbackManager feedbacks;
-
-    public FeedbackService(FeedbackManager feedbacks) {
-        this.feedbacks = feedbacks;
-    }
+    @Autowired
+    private FeedbackManager feedbacks;
 
     /**
      * 我的意见列表，提交时间倒序。

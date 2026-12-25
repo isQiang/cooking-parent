@@ -3,12 +3,14 @@ package com.cooking.feedback.controller;
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
 import com.cooking.base.session.RequirePermission;
+import com.cooking.base.web.RepeatSubmit;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.feedback.dto.FeedbackDto;
 import com.cooking.feedback.service.FeedbackService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,11 +26,8 @@ import java.util.List;
 @RequestMapping("/api/v1/feedback")
 @RequireLogin
 public class FeedbackController {
-    private final FeedbackService feedbacks;
-
-    public FeedbackController(FeedbackService feedbacks) {
-        this.feedbacks = feedbacks;
-    }
+    @Autowired
+    private FeedbackService feedbacks;
 
     /**
      * 我的意见列表（最新在前，含 adopted 标志）。
@@ -52,6 +51,7 @@ public class FeedbackController {
      * @return 新增的意见（含 id 与提交时间）
      */
     @RequirePermission("feedback:create")
+    @RepeatSubmit
     @PostMapping
     public ApiResponse<FeedbackDto> create(LoginSession session, @Valid @RequestBody FeedbackRequest request) {
         return ApiResponse.ok(feedbacks.create(session.userId(), request.content()));

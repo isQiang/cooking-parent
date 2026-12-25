@@ -3,6 +3,7 @@ package com.cooking.rating.controller;
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
 import com.cooking.base.session.RequirePermission;
+import com.cooking.base.web.RepeatSubmit;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.rating.service.RatingService;
@@ -11,6 +12,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,11 +25,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/ratings")
 @RequireLogin
 public class RatingController {
-    private final RatingService ratings;
-
-    public RatingController(RatingService ratings) {
-        this.ratings = ratings;
-    }
+    @Autowired
+    private RatingService ratings;
 
     /**
      * 给菜品打 1~5 星（重复打分覆盖旧分），返回更新后的菜品视图。
@@ -39,6 +38,7 @@ public class RatingController {
      * @return 更新后的菜品视图；404 菜品不存在
      */
     @RequirePermission("rating:create")
+    @RepeatSubmit
     @PostMapping
     public ApiResponse<DishViewDto> rate(LoginSession session, @Valid @RequestBody RateRequest request) {
         return ApiResponse.ok(ratings.rate(session.userId(), request.dishId(), request.rating()));

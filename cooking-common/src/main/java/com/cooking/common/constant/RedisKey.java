@@ -67,4 +67,15 @@ public final class RedisKey {
     public static String session(String id) {
         return "cooking:session:" + id;
     }
+
+    /**
+     * 防重复提交锁（值固定为 1，过期时间为防重时间窗口）。
+     *
+     * @param identity 请求主体标识（登录用户 id / 令牌哈希 / 客户端 IP）
+     * @param digest   请求摘要（请求方法 + 路径 + 参数 SHA-256）
+     * @return cooking:repeat-submit:{identity}:{digest}
+     */
+    public static String repeatSubmit(String identity, String digest) {
+        return "cooking:repeat-submit:" + identity + ":" + digest;
+    }
 }

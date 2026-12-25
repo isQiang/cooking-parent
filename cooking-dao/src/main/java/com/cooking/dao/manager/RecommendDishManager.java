@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.RecommendDishEntity;
 import com.cooking.dao.mapper.RecommendDishMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class RecommendDishManager {
-    private final RecommendDishMapper mapper;
-
-    public RecommendDishManager(RecommendDishMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private RecommendDishMapper mapper;
 
     /** 全部上架菜谱，评分降序 → 人数降序 */
     public List<RecommendDishEntity> listEnabled() {

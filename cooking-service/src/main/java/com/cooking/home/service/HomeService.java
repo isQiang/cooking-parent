@@ -14,6 +14,7 @@ import com.cooking.home.dto.BannerDto;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.home.dto.HomeDishPageDto;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -37,23 +38,18 @@ public class HomeService {
     /** 每页数量上限（防止恶意大分页） */
     private static final int MAX_PAGE_SIZE = 50;
 
-    private final BannerManager banners;
-    private final AnnouncementManager announcements;
-    private final RecommendDishManager recommendDishes;
-    private final DishRecordManager dishRecords;
-    private final DishViewAssembler assembler;
-    private final AppConfigService configs;
-
-    public HomeService(BannerManager banners, AnnouncementManager announcements,
-                       RecommendDishManager recommendDishes, DishRecordManager dishRecords,
-                       DishViewAssembler assembler, AppConfigService configs) {
-        this.banners = banners;
-        this.announcements = announcements;
-        this.recommendDishes = recommendDishes;
-        this.dishRecords = dishRecords;
-        this.assembler = assembler;
-        this.configs = configs;
-    }
+    @Autowired
+    private BannerManager banners;
+    @Autowired
+    private AnnouncementManager announcements;
+    @Autowired
+    private RecommendDishManager recommendDishes;
+    @Autowired
+    private DishRecordManager dishRecords;
+    @Autowired
+    private DishViewAssembler assembler;
+    @Autowired
+    private AppConfigService configs;
 
     /**
      * 轮播图列表（启用中，按运营排序）。

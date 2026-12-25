@@ -3,6 +3,7 @@ package com.cooking.recommend.service;
 import com.cooking.common.constant.SpicyLabels;
 import com.cooking.dao.manager.RecommendDishManager;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,11 +14,8 @@ import java.util.List;
  */
 @Service
 public class RecommendService {
-    private final RecommendDishManager recommendDishes;
-
-    public RecommendService(RecommendDishManager recommendDishes) {
-        this.recommendDishes = recommendDishes;
-    }
+    @Autowired
+    private RecommendDishManager recommendDishes;
 
     /**
      * 条件筛选推荐菜谱。

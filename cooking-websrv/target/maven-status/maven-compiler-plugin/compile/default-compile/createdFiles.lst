@@ -1,5 +1,6 @@
 com/cooking/rating/controller/RatingController.class
 com/cooking/dish/controller/DishController.class
+com/cooking/base/web/ApiLogFilter.class
 com/cooking/rbac/controller/AdminUserController.class
 com/cooking/rbac/controller/RoleController$AssignMenusRequest.class
 com/cooking/recommend/controller/RecommendController.class
@@ -9,6 +10,7 @@ com/cooking/base/web/SecurityHeadersFilter.class
 com/cooking/rbac/controller/AdminUserController$AssignRolesRequest.class
 com/cooking/auth/controller/AuthController$SmsRequest.class
 com/cooking/favorite/controller/FavoriteController.class
+com/cooking/base/web/RepeatSubmit.class
 com/cooking/changelog/controller/ChangelogController.class
 com/cooking/auth/controller/AuthController$SmsLoginRequest.class
 com/cooking/base/web/AuthInterceptor.class
@@ -26,6 +28,7 @@ com/cooking/system/health/HealthController.class
 com/cooking/rating/controller/RatingController$RateRequest.class
 com/cooking/dish/controller/DishController$PublicRequest.class
 com/cooking/websrv/CookingWebsrvApplication.class
+com/cooking/base/web/RepeatSubmitAspect.class
 com/cooking/websrv/config/WebConfig.class
 com/cooking/auth/controller/AuthController$PasswordRequest.class
 com/cooking/favorite/controller/FavoriteController$ToggleRequest.class

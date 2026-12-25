@@ -4,6 +4,7 @@ com/cooking/common/constant/DishCategory.class
 com/cooking/common/constant/ResultCode.class
 com/cooking/common/api/ApiResponse.class
 com/cooking/common/util/HashUtils.class
+com/cooking/common/util/XssUtils.class
 com/cooking/common/constant/RedisKey.class
 com/cooking/common/util/TimeUtils.class
 com/cooking/common/exception/BusinessException.class

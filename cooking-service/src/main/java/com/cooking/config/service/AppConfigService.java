@@ -2,6 +2,7 @@ package com.cooking.config.service;
 
 import com.cooking.dao.entity.AppConfigEntity;
 import com.cooking.dao.manager.AppConfigManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -10,11 +11,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class AppConfigService {
-    private final AppConfigManager configs;
-
-    public AppConfigService(AppConfigManager configs) {
-        this.configs = configs;
-    }
+    @Autowired
+    private AppConfigManager configs;
 
     /**
      * 读取字符串配置。

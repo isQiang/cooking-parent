@@ -3,6 +3,7 @@ package com.cooking.dish.controller;
 import com.cooking.base.session.LoginSession;
 import com.cooking.base.session.RequireLogin;
 import com.cooking.base.session.RequirePermission;
+import com.cooking.base.web.RepeatSubmit;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.dish.dto.DishRecordDto;
 import com.cooking.dish.dto.DishSaveRequest;
@@ -10,6 +11,7 @@ import com.cooking.dish.service.DishService;
 import com.cooking.home.dto.DishViewDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,11 +31,8 @@ import java.util.List;
 @RequestMapping("/api/v1/dishes")
 @RequireLogin
 public class DishController {
-    private final DishService dishes;
-
-    public DishController(DishService dishes) {
-        this.dishes = dishes;
-    }
+    @Autowired
+    private DishService dishes;
 
     /**
      * 我的全部记录（创建时间倒序）。
@@ -57,6 +56,7 @@ public class DishController {
      * @return 完整记录（含服务端生成的 id 与创建时间）
      */
     @RequirePermission("dish:create")
+    @RepeatSubmit
     @PostMapping
     public ApiResponse<DishRecordDto> create(LoginSession session, @Valid @RequestBody DishSaveRequest request) {
         return ApiResponse.ok(dishes.create(session.userId(), request));
@@ -85,6 +85,7 @@ public class DishController {
      * @return 更新后的记录；404 记录不存在；403 当前状态不允许编辑
      */
     @RequirePermission("dish:update")
+    @RepeatSubmit
     @PutMapping("/{id}")
     public ApiResponse<DishRecordDto> update(LoginSession session, @PathVariable("id") Long id,
                                              @Valid @RequestBody DishSaveRequest request) {

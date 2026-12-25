@@ -2,10 +2,12 @@ package com.cooking.rbac.controller;
 
 import com.cooking.base.session.RequireLogin;
 import com.cooking.base.session.RequirePermission;
+import com.cooking.base.web.RepeatSubmit;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.rbac.dto.MenuDto;
 import com.cooking.rbac.dto.MenuSaveRequest;
 import com.cooking.rbac.service.MenuService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,11 +29,8 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/menus")
 @RequireLogin
 public class MenuController {
-    private final MenuService menus;
-
-    public MenuController(MenuService menus) {
-        this.menus = menus;
-    }
+    @Autowired
+    private MenuService menus;
 
     /**
      * 查询菜单列表：默认返回树形结构（含停用 / 隐藏节点），flat=true 时返回扁平列表。
@@ -54,6 +53,7 @@ public class MenuController {
      * @return 新建后的菜单
      */
     @RequirePermission("admin:menu:create")
+    @RepeatSubmit
     @PostMapping
     public ApiResponse<MenuDto> create(@RequestBody MenuSaveRequest request) {
         return ApiResponse.ok(menus.create(request));
@@ -68,6 +68,7 @@ public class MenuController {
      * @return 更新后的菜单
      */
     @RequirePermission("admin:menu:update")
+    @RepeatSubmit
     @PutMapping("/{id}")
     public ApiResponse<MenuDto> update(@PathVariable("id") Long id, @RequestBody MenuSaveRequest request) {
         return ApiResponse.ok(menus.update(id, request));

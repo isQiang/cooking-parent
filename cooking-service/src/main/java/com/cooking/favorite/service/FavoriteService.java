@@ -8,6 +8,7 @@ import com.cooking.favorite.dto.FavoriteToggleDto;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.home.service.DishViewAssembler;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,15 +20,12 @@ import java.util.List;
  */
 @Service
 public class FavoriteService {
-    private final FavoriteManager favorites;
-    private final DishViewAssembler assembler;
-    private final AppConfigService configs;
-
-    public FavoriteService(FavoriteManager favorites, DishViewAssembler assembler, AppConfigService configs) {
-        this.favorites = favorites;
-        this.assembler = assembler;
-        this.configs = configs;
-    }
+    @Autowired
+    private FavoriteManager favorites;
+    @Autowired
+    private DishViewAssembler assembler;
+    @Autowired
+    private AppConfigService configs;
 
     /**
      * 切换收藏状态：已收藏则取消，未收藏则添加（达到上限时先淘汰最旧的一条）。

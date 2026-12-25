@@ -9,6 +9,7 @@ import com.cooking.favorite.service.FavoriteService;
 import com.cooking.home.dto.DishViewDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,11 +25,8 @@ import java.util.List;
 @RequestMapping("/api/v1/favorites")
 @RequireLogin
 public class FavoriteController {
-    private final FavoriteService favorites;
-
-    public FavoriteController(FavoriteService favorites) {
-        this.favorites = favorites;
-    }
+    @Autowired
+    private FavoriteService favorites;
 
     /**
      * 切换收藏状态（已收藏则取消，未收藏则添加）。

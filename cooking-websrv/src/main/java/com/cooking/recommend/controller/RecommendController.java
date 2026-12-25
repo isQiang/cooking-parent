@@ -3,6 +3,7 @@ package com.cooking.recommend.controller;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.recommend.dto.RecommendDishDto;
 import com.cooking.recommend.service.RecommendService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,11 +17,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/recommend")
 public class RecommendController {
-    private final RecommendService recommend;
-
-    public RecommendController(RecommendService recommend) {
-        this.recommend = recommend;
-    }
+    @Autowired
+    private RecommendService recommend;
 
     /**
      * 推荐菜谱筛选查询。

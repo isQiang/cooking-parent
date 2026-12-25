@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.SysRoleMenuEntity;
 import com.cooking.dao.mapper.SysRoleMenuMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class SysRoleMenuManager {
-    private final SysRoleMenuMapper mapper;
-
-    public SysRoleMenuManager(SysRoleMenuMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private SysRoleMenuMapper mapper;
 
     /** 查询角色已授权的菜单 id 列表 */
     public List<Long> listMenuIdsByRoleId(Long roleId) {

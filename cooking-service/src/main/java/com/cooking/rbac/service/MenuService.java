@@ -6,6 +6,7 @@ import com.cooking.dao.manager.SysMenuManager;
 import com.cooking.dao.manager.SysRoleMenuManager;
 import com.cooking.rbac.dto.MenuDto;
 import com.cooking.rbac.dto.MenuSaveRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -34,13 +35,10 @@ public class MenuService {
     /** 图标最大长度 */
     private static final int ICON_MAX = 64;
 
-    private final SysMenuManager menus;
-    private final SysRoleMenuManager roleMenus;
-
-    public MenuService(SysMenuManager menus, SysRoleMenuManager roleMenus) {
-        this.menus = menus;
-        this.roleMenus = roleMenus;
-    }
+    @Autowired
+    private SysMenuManager menus;
+    @Autowired
+    private SysRoleMenuManager roleMenus;
 
     /**
      * 全部菜单树（含停用 / 隐藏节点，供管理端菜单管理使用）。

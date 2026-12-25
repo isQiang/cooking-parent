@@ -5,6 +5,7 @@ import com.cooking.base.session.RequirePermission;
 import com.cooking.common.api.ApiResponse;
 import com.cooking.media.dto.MediaUploadDto;
 import com.cooking.media.service.MediaService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -20,11 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api/v1/media")
 @RequireLogin
 public class MediaController {
-    private final MediaService media;
-
-    public MediaController(MediaService media) {
-        this.media = media;
-    }
+    @Autowired
+    private MediaService media;
 
     /**
      * 上传单个媒体文件。
