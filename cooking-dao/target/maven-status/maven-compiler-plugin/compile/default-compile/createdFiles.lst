@@ -44,4 +44,5 @@ com/cooking/dao/entity/SysRoleEntity.class
 com/cooking/dao/mapper/SysMenuMapper.class
 com/cooking/dao/manager/SysMenuManager.class
 com/cooking/dao/entity/LevelRuleEntity.class
+com/cooking/dao/interceptor/SqlLogInterceptor.class
 com/cooking/dao/entity/FeedbackEntity.class

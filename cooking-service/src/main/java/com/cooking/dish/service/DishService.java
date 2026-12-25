@@ -12,6 +12,7 @@ import com.cooking.dish.dto.DishRecordDto;
 import com.cooking.dish.dto.DishSaveRequest;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.home.service.DishViewAssembler;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,20 +32,16 @@ public class DishService {
     /** 流程图数量上限 */
     private static final int MAX_STEPS = 10;
 
-    private final DishRecordManager records;
-    private final FavoriteManager favorites;
-    private final RatingManager ratings;
-    private final AppConfigService configs;
-    private final DishViewAssembler assembler;
-
-    public DishService(DishRecordManager records, FavoriteManager favorites, RatingManager ratings,
-                       AppConfigService configs, DishViewAssembler assembler) {
-        this.records = records;
-        this.favorites = favorites;
-        this.ratings = ratings;
-        this.configs = configs;
-        this.assembler = assembler;
-    }
+    @Autowired
+    private DishRecordManager records;
+    @Autowired
+    private FavoriteManager favorites;
+    @Autowired
+    private RatingManager ratings;
+    @Autowired
+    private AppConfigService configs;
+    @Autowired
+    private DishViewAssembler assembler;
 
     /**
      * 我的全部记录，创建时间倒序。

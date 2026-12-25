@@ -14,6 +14,7 @@ import com.cooking.dao.manager.RecommendDishManager;
 import com.cooking.dao.manager.UserManager;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashSet;
@@ -28,20 +29,16 @@ import java.util.stream.Collectors;
  */
 @Component
 public class DishViewAssembler {
-    private final RecommendDishManager recommendDishes;
-    private final DishRecordManager dishRecords;
-    private final FavoriteManager favorites;
-    private final RatingManager ratings;
-    private final UserManager users;
-
-    public DishViewAssembler(RecommendDishManager recommendDishes, DishRecordManager dishRecords,
-                             FavoriteManager favorites, RatingManager ratings, UserManager users) {
-        this.recommendDishes = recommendDishes;
-        this.dishRecords = dishRecords;
-        this.favorites = favorites;
-        this.ratings = ratings;
-        this.users = users;
-    }
+    @Autowired
+    private RecommendDishManager recommendDishes;
+    @Autowired
+    private DishRecordManager dishRecords;
+    @Autowired
+    private FavoriteManager favorites;
+    @Autowired
+    private RatingManager ratings;
+    @Autowired
+    private UserManager users;
 
     /**
      * 当前用户的个性化状态集合。

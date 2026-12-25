@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.UserEntity;
 import com.cooking.dao.mapper.UserMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class UserManager {
-    private final UserMapper mapper;
-
-    public UserManager(UserMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private UserMapper mapper;
 
     /** 按用户名查用户，不存在返回 null */
     public UserEntity findByUsername(String username) {

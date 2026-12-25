@@ -8,6 +8,7 @@ import com.cooking.dao.manager.RatingManager;
 import com.cooking.home.dto.DishViewDto;
 import com.cooking.home.service.DishViewAssembler;
 import com.cooking.recommend.dto.RecommendDishDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,15 +19,12 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class RatingService {
-    private final RatingManager ratings;
-    private final DishRecordManager records;
-    private final DishViewAssembler assembler;
-
-    public RatingService(RatingManager ratings, DishRecordManager records, DishViewAssembler assembler) {
-        this.ratings = ratings;
-        this.records = records;
-        this.assembler = assembler;
-    }
+    @Autowired
+    private RatingManager ratings;
+    @Autowired
+    private DishRecordManager records;
+    @Autowired
+    private DishViewAssembler assembler;
 
     /**
      * 给菜品打 1~5 星（重复打分覆盖旧分）。

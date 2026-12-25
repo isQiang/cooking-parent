@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.AppConfigEntity;
 import com.cooking.dao.mapper.AppConfigMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -9,11 +10,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class AppConfigManager {
-    private final AppConfigMapper mapper;
-
-    public AppConfigManager(AppConfigMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private AppConfigMapper mapper;
 
     /** 按键查配置，不存在返回 null */
     public AppConfigEntity findByKey(String configKey) {

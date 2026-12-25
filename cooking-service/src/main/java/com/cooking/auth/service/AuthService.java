@@ -8,6 +8,7 @@ import com.cooking.dao.entity.UserEntity;
 import com.cooking.dao.manager.UserManager;
 import com.cooking.rbac.dto.MeDto;
 import com.cooking.rbac.service.PermissionService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,20 +22,16 @@ import java.util.concurrent.TimeUnit;
  */
 @Service
 public class AuthService {
-    private final UserManager users;
-    private final StringRedisTemplate redis;
-    private final TokenService tokens;
-    private final PermissionService permissions;
+    @Autowired
+    private UserManager users;
+    @Autowired
+    private StringRedisTemplate redis;
+    @Autowired
+    private TokenService tokens;
+    @Autowired
+    private PermissionService permissions;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private final SecureRandom random = new SecureRandom();
-
-    public AuthService(UserManager users, StringRedisTemplate redis, TokenService tokens,
-                       PermissionService permissions) {
-        this.users = users;
-        this.redis = redis;
-        this.tokens = tokens;
-        this.permissions = permissions;
-    }
 
     /**
      * 发送短信验证码：同一手机号 60 秒内只能发一次；验证码哈希存 Redis 5 分钟。

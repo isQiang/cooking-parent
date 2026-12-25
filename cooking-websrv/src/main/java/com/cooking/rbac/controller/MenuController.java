@@ -6,6 +6,7 @@ import com.cooking.common.api.ApiResponse;
 import com.cooking.rbac.dto.MenuDto;
 import com.cooking.rbac.dto.MenuSaveRequest;
 import com.cooking.rbac.service.MenuService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,11 +28,8 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/menus")
 @RequireLogin
 public class MenuController {
-    private final MenuService menus;
-
-    public MenuController(MenuService menus) {
-        this.menus = menus;
-    }
+    @Autowired
+    private MenuService menus;
 
     /**
      * 查询菜单列表：默认返回树形结构（含停用 / 隐藏节点），flat=true 时返回扁平列表。

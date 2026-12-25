@@ -1,5 +1,6 @@
 com/cooking/rating/controller/RatingController.class
 com/cooking/dish/controller/DishController.class
+com/cooking/base/web/ApiLogFilter.class
 com/cooking/rbac/controller/AdminUserController.class
 com/cooking/rbac/controller/RoleController$AssignMenusRequest.class
 com/cooking/recommend/controller/RecommendController.class

@@ -7,6 +7,7 @@ import com.cooking.common.api.ApiResponse;
 import com.cooking.user.dto.UserProfileDto;
 import com.cooking.user.dto.UserStatsDto;
 import com.cooking.user.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,11 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/user")
 @RequireLogin
 public class UserController {
-    private final UserService users;
-
-    public UserController(UserService users) {
-        this.users = users;
-    }
+    @Autowired
+    private UserService users;
 
     /**
      * 读取个人资料。

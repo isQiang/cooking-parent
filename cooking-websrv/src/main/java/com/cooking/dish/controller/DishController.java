@@ -10,6 +10,7 @@ import com.cooking.dish.service.DishService;
 import com.cooking.home.dto.DishViewDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,11 +30,8 @@ import java.util.List;
 @RequestMapping("/api/v1/dishes")
 @RequireLogin
 public class DishController {
-    private final DishService dishes;
-
-    public DishController(DishService dishes) {
-        this.dishes = dishes;
-    }
+    @Autowired
+    private DishService dishes;
 
     /**
      * 我的全部记录（创建时间倒序）。

@@ -12,6 +12,7 @@ import com.cooking.rbac.dto.MeDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -23,15 +24,12 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
-    private final AuthService auth;
-    private final RequestSecurityService security;
-    private final WechatAuthService wechatAuth;
-
-    public AuthController(AuthService auth, RequestSecurityService security, WechatAuthService wechatAuth) {
-        this.auth = auth;
-        this.security = security;
-        this.wechatAuth = wechatAuth;
-    }
+    @Autowired
+    private AuthService auth;
+    @Autowired
+    private RequestSecurityService security;
+    @Autowired
+    private WechatAuthService wechatAuth;
 
     /**
      * 发送短信验证码（同一手机号 60 秒一次，验证码 5 分钟有效）。

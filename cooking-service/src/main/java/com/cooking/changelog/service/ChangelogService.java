@@ -2,6 +2,7 @@ package com.cooking.changelog.service;
 
 import com.cooking.changelog.dto.ChangelogDto;
 import com.cooking.dao.manager.ChangelogManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Service
 public class ChangelogService {
-    private final ChangelogManager changelogs;
-
-    public ChangelogService(ChangelogManager changelogs) {
-        this.changelogs = changelogs;
-    }
+    @Autowired
+    private ChangelogManager changelogs;
 
     /**
      * 版本更新列表（启用中，新版本在前）。

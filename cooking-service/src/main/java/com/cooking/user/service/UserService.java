@@ -12,6 +12,7 @@ import com.cooking.dao.manager.LevelRuleManager;
 import com.cooking.dao.manager.UserManager;
 import com.cooking.user.dto.UserProfileDto;
 import com.cooking.user.dto.UserStatsDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -39,18 +40,14 @@ public class UserService {
     /** 简介最大字数 */
     private static final int BIO_MAX = 40;
 
-    private final UserManager users;
-    private final DishRecordManager records;
-    private final FavoriteManager favorites;
-    private final LevelRuleManager levelRules;
-
-    public UserService(UserManager users, DishRecordManager records, FavoriteManager favorites,
-                       LevelRuleManager levelRules) {
-        this.users = users;
-        this.records = records;
-        this.favorites = favorites;
-        this.levelRules = levelRules;
-    }
+    @Autowired
+    private UserManager users;
+    @Autowired
+    private DishRecordManager records;
+    @Autowired
+    private FavoriteManager favorites;
+    @Autowired
+    private LevelRuleManager levelRules;
 
     /**
      * 读取个人资料（空字段兜底默认值）。

@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.SysUserRoleEntity;
 import com.cooking.dao.mapper.SysUserRoleMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class SysUserRoleManager {
-    private final SysUserRoleMapper mapper;
-
-    public SysUserRoleManager(SysUserRoleMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private SysUserRoleMapper mapper;
 
     /** 查询用户直接绑定的角色 id 列表 */
     public List<Long> listRoleIdsByUserId(Long userId) {

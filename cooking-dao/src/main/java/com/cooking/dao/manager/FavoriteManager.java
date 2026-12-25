@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.DishFavoriteEntity;
 import com.cooking.dao.mapper.DishFavoriteMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class FavoriteManager {
-    private final DishFavoriteMapper mapper;
-
-    public FavoriteManager(DishFavoriteMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private DishFavoriteMapper mapper;
 
     /** 用户收藏列表，最新收藏在前 */
     public List<DishFavoriteEntity> listByUser(Long userId) {

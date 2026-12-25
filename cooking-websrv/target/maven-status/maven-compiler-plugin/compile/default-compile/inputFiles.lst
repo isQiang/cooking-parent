@@ -1,4 +1,5 @@
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-websrv/src/main/java/com/cooking/auth/controller/AuthController.java
+/Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-websrv/src/main/java/com/cooking/base/web/ApiLogFilter.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-websrv/src/main/java/com/cooking/base/web/AuthInterceptor.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-websrv/src/main/java/com/cooking/base/web/SecurityHeadersFilter.java
 /Users/isqiang/Downloads/code/cooking/cooking-parent/cooking-websrv/src/main/java/com/cooking/changelog/controller/ChangelogController.java

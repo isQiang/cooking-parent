@@ -10,6 +10,7 @@ import com.cooking.dao.manager.SysRoleMenuManager;
 import com.cooking.dao.manager.SysUserRoleManager;
 import com.cooking.rbac.dto.RoleDto;
 import com.cooking.rbac.dto.RoleSaveRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -32,18 +33,14 @@ public class RoleService {
     /** 角色说明最大长度 */
     private static final int DESC_MAX = 255;
 
-    private final SysRoleManager roles;
-    private final SysRoleMenuManager roleMenus;
-    private final SysMenuManager menus;
-    private final SysUserRoleManager userRoles;
-
-    public RoleService(SysRoleManager roles, SysRoleMenuManager roleMenus, SysMenuManager menus,
-                       SysUserRoleManager userRoles) {
-        this.roles = roles;
-        this.roleMenus = roleMenus;
-        this.menus = menus;
-        this.userRoles = userRoles;
-    }
+    @Autowired
+    private SysRoleManager roles;
+    @Autowired
+    private SysRoleMenuManager roleMenus;
+    @Autowired
+    private SysMenuManager menus;
+    @Autowired
+    private SysUserRoleManager userRoles;
 
     /**
      * 查询全部角色（含停用，按 sort、id 升序）。

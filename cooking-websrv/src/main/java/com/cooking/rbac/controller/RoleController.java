@@ -8,6 +8,7 @@ import com.cooking.rbac.dto.RoleSaveRequest;
 import com.cooking.rbac.service.RoleService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,11 +29,8 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/roles")
 @RequireLogin
 public class RoleController {
-    private final RoleService roles;
-
-    public RoleController(RoleService roles) {
-        this.roles = roles;
-    }
+    @Autowired
+    private RoleService roles;
 
     /**
      * 查询全部角色（含停用，按 sort、id 升序）。

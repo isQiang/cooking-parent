@@ -8,6 +8,7 @@ import com.cooking.rbac.dto.PageDto;
 import com.cooking.rbac.service.UserRoleService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,11 +28,8 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/users")
 @RequireLogin
 public class AdminUserController {
-    private final UserRoleService userRoles;
-
-    public AdminUserController(UserRoleService userRoles) {
-        this.userRoles = userRoles;
-    }
+    @Autowired
+    private UserRoleService userRoles;
 
     /**
      * 分页查询用户列表（附带每个用户已绑定的角色 id 与角色编码）。

@@ -2,6 +2,7 @@ package com.cooking.dao.manager;
 
 import com.cooking.dao.entity.SysMenuEntity;
 import com.cooking.dao.mapper.SysMenuMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,11 +12,8 @@ import java.util.List;
  */
 @Component
 public class SysMenuManager {
-    private final SysMenuMapper mapper;
-
-    public SysMenuManager(SysMenuMapper mapper) {
-        this.mapper = mapper;
-    }
+    @Autowired
+    private SysMenuMapper mapper;
 
     /** 查询全部菜单（含隐藏 / 停用，按 sort、id 升序） */
     public List<SysMenuEntity> listAll() {
